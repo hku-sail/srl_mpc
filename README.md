@@ -2,9 +2,9 @@
 
 **Shape-Aware Reinforcement Learned Model Predictive Control**
 
-[Project Website](https://hanruihua.github.io/srl_mpc_project/) ·
+[Project Website](https://hku-sail.github.io/srl_mpc/) ·
 [Paper](https://arxiv.org/abs/2608.21175) ·
-[Demonstrations](https://hanruihua.github.io/srl_mpc_project/#demonstrations)
+[Demonstrations](https://hku-sail.github.io/srl_mpc/#demonstrations)
 
 [Ruihua Han](https://hanruihua.github.io/)<sup>1</sup>,
 [Rui Gao](https://github.com/hfr2015)<sup>2</sup>,
@@ -21,10 +21,10 @@
 <sup>3</sup>University of Michigan ·
 <sup>4</sup>Shenzhen Institutes of Advanced Technology
 
-> **TL;DR:** SRL-MPC combines shape-aware high-order control barrier functions
-> (HOCBFs) with reinforcement learning for online MPC parameter adaptation,
-> enabling safe and efficient navigation of heterogeneous robot shapes in dense
-> crowds without geometry simplification or policy retraining.
+> **TL;DR:** SRL-MPC combines shape-aware high-order control barrier function
+> (HOCBF) residual penalties with reinforcement learning for online MPC parameter
+> adaptation, enabling efficient and adaptive navigation of heterogeneously
+> shaped robots in dense crowds using explicit footprint models.
 
 ## News
 
@@ -43,16 +43,16 @@ adaptability of reinforcement learning with explicit, model-based MPC control.
 The GIF previews play directly in the README; click one to open the full MP4.
 The simulation clips are held-out randomized episodes shown at 2× speed. The
 full collection is available in the
-[demo gallery](https://hanruihua.github.io/srl_mpc_project/#demonstrations).
+[demo gallery](https://hku-sail.github.io/srl_mpc/#demonstrations).
 
 | Dense crowd: 25 robots | OOD: nonconvex unions | Real-world comparison |
 |:---:|:---:|:---:|
-| [<img src="assets/demos/random-polygon-n25.gif" alt="SRL-MPC navigating a dense crowd of 25 randomly shaped robots" width="300">](https://hanruihua.github.io/srl_mpc_project/assets/demo/density/random-polygon-n25.mp4) | [<img src="assets/demos/nonconvex-union.gif" alt="SRL-MPC navigating an out-of-distribution nonconvex-union scenario" width="300">](https://hanruihua.github.io/srl_mpc_project/assets/demo/ood/nonconvex-union.mp4) | [<img src="assets/demos/platform-comparison.gif" alt="Real-world comparison of navigation methods" width="300">](https://hanruihua.github.io/srl_mpc_project/assets/demo/real-world/platform-comparison.mp4) |
+| [<img src="assets/demos/random-polygon-n25.gif" alt="SRL-MPC navigating a dense crowd of 25 randomly shaped robots" width="300">](https://hku-sail.github.io/srl_mpc/assets/demo/density/random-polygon-n25.mp4) | [<img src="assets/demos/nonconvex-union.gif" alt="SRL-MPC navigating an out-of-distribution nonconvex-union scenario" width="300">](https://hku-sail.github.io/srl_mpc/assets/demo/ood/nonconvex-union.mp4) | [<img src="assets/demos/platform-comparison.gif" alt="Real-world comparison of navigation methods" width="300">](https://hku-sail.github.io/srl_mpc/assets/demo/real-world/platform-comparison.mp4) |
 
 ## Architecture
 
 <p align="center">
-  <img src="https://hanruihua.github.io/srl_mpc_project/assets/architecture.png"
+  <img src="https://hku-sail.github.io/srl_mpc/assets/architecture.png"
        alt="SRL-MPC architecture from crowd geometry through learned MPC parameter adaptation to robot control"
        width="100%">
 </p>
