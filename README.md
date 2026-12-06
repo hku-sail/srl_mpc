@@ -1,3 +1,5 @@
+<div align="center">
+
 # SRL-MPC
 
 **Shape-Aware Reinforcement Learned Model Predictive Control**
@@ -20,6 +22,8 @@
 <sup>2</sup>Southern University of Science and Technology ·
 <sup>3</sup>University of Michigan ·
 <sup>4</sup>Shenzhen Institutes of Advanced Technology
+
+</div>
 
 > **TL;DR:** SRL-MPC combines shape-aware high-order control barrier function
 > (HOCBF) residual penalties with reinforcement learning for online MPC parameter
