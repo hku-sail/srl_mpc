@@ -18,10 +18,10 @@
 [Jia Pan](https://ai.hku.hk/people/academic-staff/jpan)<sup>1</sup>, and
 [Hengshuang Zhao](https://hszhao.github.io/)<sup>1</sup>
 
-<sup>1</sup>The University of Hong Kong ·
-<sup>2</sup>Southern University of Science and Technology ·
-<sup>3</sup>University of Michigan ·
-<sup>4</sup>Shenzhen Institutes of Advanced Technology
+<sup>1</sup><img src="docs/assets/institutions/hku.png" alt="The University of Hong Kong" title="The University of Hong Kong" height="56" align="top">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<sup>2</sup><img src="docs/assets/institutions/sustech.png" alt="Southern University of Science and Technology" title="Southern University of Science and Technology" height="56" align="top">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<sup>3</sup><img src="docs/assets/institutions/umich.svg" alt="University of Michigan" title="University of Michigan" height="48" align="top">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<sup>4</sup><img src="docs/assets/institutions/siat.png" alt="Shenzhen Institutes of Advanced Technology" title="Shenzhen Institutes of Advanced Technology" height="56" align="top">
 
 </div>
 
