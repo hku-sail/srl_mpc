@@ -40,14 +40,21 @@ adaptability of reinforcement learning with explicit, model-based MPC control.
 
 ## Demos
 
-The GIF previews play directly in the README; click a simulation preview to open the full MP4.
-The simulation clips are held-out randomized episodes shown at 2× speed. The
-full collection is available in the
-[demo gallery](https://hku-sail.github.io/srl_mpc/#demonstrations).
+One policy, trained with 15 robots. The first clip keeps the training shapes and
+raises the crowd to 25 robots; the other five are held-out scenes, run without
+retraining. All clips are random episodes at 2× speed. Click a preview to open
+the full video.
 
-| Dense crowd: 25 robots | OOD: nonconvex unions | Real-world comparison |
+▶ [Overview film (1:46)](https://hanruihua.github.io/Demo/srl_mpc/film/srl-mpc-overview.mp4) ·
+[All demonstrations](https://hku-sail.github.io/srl_mpc/#demonstrations)
+
+| Dense crowd, 25 robots | Nonconvex union | Cross geometry |
 |:---:|:---:|:---:|
-| [<img src="assets/demos/random-polygon-n25.gif" alt="SRL-MPC navigating a dense crowd of 25 randomly shaped robots" width="300">](https://hanruihua.github.io/Demo/srl_mpc/density/random-polygon-n25.mp4) | [<img src="assets/demos/nonconvex-union.gif" alt="SRL-MPC navigating an out-of-distribution nonconvex-union scenario" width="300">](https://hanruihua.github.io/Demo/srl_mpc/ood/nonconvex-union.mp4) | <img src="assets/demos/platform-comparison.gif" alt="Real-world comparison of navigation methods" width="300"> |
+| [<img src="https://hanruihua.github.io/Demo/srl_mpc/readme/dense-crowd-25.gif" alt="SRL-MPC demo: dense crowd with 25 robots" width="250">](https://hanruihua.github.io/Demo/srl_mpc/density/random-polygon-n25-episode-b.mp4) | [<img src="https://hanruihua.github.io/Demo/srl_mpc/readme/nonconvex-union.gif" alt="SRL-MPC demo: nonconvex union scene" width="250">](https://hanruihua.github.io/Demo/srl_mpc/ood/nonconvex-union.mp4) | [<img src="https://hanruihua.github.io/Demo/srl_mpc/readme/cross-geometry.gif" alt="SRL-MPC demo: cross geometry scene" width="250">](https://hanruihua.github.io/Demo/srl_mpc/ood/cross-geometry.mp4) |
+| **Through traffic** | **Circular exchange** | **Heterogeneous dynamics** |
+| [<img src="https://hanruihua.github.io/Demo/srl_mpc/readme/through-traffic.gif" alt="SRL-MPC demo: through traffic scene" width="250">](https://hanruihua.github.io/Demo/srl_mpc/ood/through-traffic-episode-b.mp4) | [<img src="https://hanruihua.github.io/Demo/srl_mpc/readme/circular-exchange.gif" alt="SRL-MPC demo: circular exchange scene" width="250">](https://hanruihua.github.io/Demo/srl_mpc/ood/circular-exchange-episode-b.mp4) | [<img src="https://hanruihua.github.io/Demo/srl_mpc/readme/heterogeneous-dynamics.gif" alt="SRL-MPC demo: heterogeneous dynamics scene" width="250">](https://hanruihua.github.io/Demo/srl_mpc/ood/heterogeneous-dynamics.mp4) |
+
+More real-world demos will be provided soon.
 
 ## Architecture
 
