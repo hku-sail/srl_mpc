@@ -18,7 +18,7 @@
     <title>SRL-MPC: Shape-Aware Reinforcement Learned Model Predictive Control</title>
     <link rel="icon" type="image/x-icon" href="assets/16113200.ico" />
     <link rel="preload" href="assets/fonts/stix-two-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=paper-20261127b" />
+    <link rel="stylesheet" href="styles.css?v=paper-20261207b" />
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -38,20 +38,25 @@
             <span class="author"><a href="https://hszhao.github.io" target="_blank" rel="noopener noreferrer">Hengshuang Zhao</a><sup>1</sup></span>
         </p>
         <p class="affiliations" aria-label="Author affiliations">
-            <a href="https://www.hku.hk/" target="_blank" rel="noopener noreferrer"><sup>1</sup>The University of Hong Kong</a>
-            <a href="https://www.sustech.edu.cn/en/" target="_blank" rel="noopener noreferrer"><sup>2</sup>Southern University of Science and Technology</a>
-            <a href="https://umich.edu/" target="_blank" rel="noopener noreferrer"><sup>3</sup>University of Michigan</a>
-            <a href="https://www.siat.ac.cn/" target="_blank" rel="noopener noreferrer"><sup>4</sup>Shenzhen Institutes of Advanced Technology</a>
+            <span><sup>1</sup>The University of Hong Kong</span>
+            <span><sup>2</sup>Southern University of Science and Technology</span>
+            <span><sup>3</sup>University of Michigan</span>
+            <span><sup>4</sup>Shenzhen Institutes of Advanced Technology</span>
         </p>
         <p class="venue">NeurIPS 2026</p>
         <nav class="links" aria-label="Project resources">
-          <a href="https://arxiv.org/pdf/2608.21175" target="_blank" rel="noopener noreferrer">Paper (PDF)</a>
+          <a href="https://neurips.cc/virtual/2026/poster/148686" target="_blank" rel="noopener noreferrer">Paper (NeurIPS)</a>
+          <a href="https://arxiv.org/pdf/2608.21175" target="_blank" rel="noopener noreferrer">arXiv</a>
           <a href="https://github.com/hku-sail/srl_mpc" target="_blank" rel="noopener noreferrer">Code (coming soon)</a>
           <a href="#demonstrations">Demos</a>
-          <a href="#results">Results</a>
-          <a href="#ood">OOD evaluation</a>
           <a href="#citation">Cite</a>
         </nav>
+        <figure class="film">
+          <video data-native-speed controls playsinline preload="metadata" poster="assets/film/srl-mpc-overview-poster.jpg?v=20261207d" aria-label="SRL-MPC overview film: motivation, method, case study and results, with music">
+            <source src="https://hanruihua.github.io/Demo/srl_mpc/film/srl-mpc-overview.mp4?v=20261207d" type="video/mp4" />
+            Your browser does not support HTML video.
+          </video>
+        </figure>
         <p class="tldr"><b>TL;DR.</b> SRL-MPC combines shape-aware high-order control barrier function (HOCBF) residual penalties with reinforcement learning for online MPC parameter adaptation, enabling efficient and adaptive navigation of heterogeneously shaped robots in dense crowds using explicit footprint models.</p>
         <details class="abstract">
           <summary>Abstract</summary>
@@ -61,92 +66,88 @@
     </header>
 
     <main id="content">
-      <section id="demonstrations">
+      <section id="demonstrations" class="band">
         <div class="wrap">
           <h2>Demonstrations</h2>
           <p class="lead">One policy, trained with 15 robots. Two random episodes per scene, 2× speed.</p>
 
-          <figure class="fig">
-            <div class="subfig-grid" aria-label="Density sweep demonstrations">
-            <figure class="subfig">
+          <h3 class="demo-group">Training distribution</h3>
+          <div class="demo-grid">
+            <figure class="demo-card">
+              <figcaption><b>10 robots</b></figcaption>
               <div class="pair">
-                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random episode 1 with 10 robots" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/density/random-polygon-n10-poster.jpg"><source src="assets/demo/density/random-polygon-n10.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
-                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random episode 2 with 10 robots" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/density/random-polygon-n10-episode-b-poster.jpg"><source src="assets/demo/density/random-polygon-n10-episode-b.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random episode 1 with 10 robots" controls muted loop playsinline preload="none" poster="assets/demo/density/random-polygon-n10-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/density/random-polygon-n10.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random episode 2 with 10 robots" controls muted loop playsinline preload="none" poster="assets/demo/density/random-polygon-n10-episode-b-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/density/random-polygon-n10-episode-b.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
               </div>
-              <figcaption>(a) 10 robots</figcaption>
             </figure>
-            <figure class="subfig">
+            <figure class="demo-card">
+              <figcaption><b>15 robots</b></figcaption>
               <div class="pair">
-                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random episode 1 with 15 robots" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/density/random-polygon-n15-poster.jpg"><source src="assets/demo/density/random-polygon-n15.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
-                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random episode 2 with 15 robots" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/density/random-polygon-n15-episode-b-poster.jpg"><source src="assets/demo/density/random-polygon-n15-episode-b.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random episode 1 with 15 robots" controls muted loop playsinline preload="none" poster="assets/demo/density/random-polygon-n15-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/density/random-polygon-n15.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random episode 2 with 15 robots" controls muted loop playsinline preload="none" poster="assets/demo/density/random-polygon-n15-episode-b-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/density/random-polygon-n15-episode-b.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
               </div>
-              <figcaption>(b) 15 robots, the training density</figcaption>
             </figure>
-            <figure class="subfig">
+            <figure class="demo-card">
+              <figcaption><b>20 robots</b></figcaption>
               <div class="pair">
-                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random episode 1 with 20 robots" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/density/random-polygon-n20-poster.jpg"><source src="assets/demo/density/random-polygon-n20.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
-                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random episode 2 with 20 robots" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/density/random-polygon-n20-episode-b-poster.jpg"><source src="assets/demo/density/random-polygon-n20-episode-b.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random episode 1 with 20 robots" controls muted loop playsinline preload="none" poster="assets/demo/density/random-polygon-n20-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/density/random-polygon-n20.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random episode 2 with 20 robots" controls muted loop playsinline preload="none" poster="assets/demo/density/random-polygon-n20-episode-b-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/density/random-polygon-n20-episode-b.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
               </div>
-              <figcaption>(c) 20 robots</figcaption>
             </figure>
-            <figure class="subfig">
+            <figure class="demo-card">
+              <figcaption><b>25 robots</b></figcaption>
               <div class="pair">
-                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random episode 1 with 25 robots" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/density/random-polygon-n25-poster.jpg"><source src="assets/demo/density/random-polygon-n25.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
-                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random episode 2 with 25 robots" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/density/random-polygon-n25-episode-b-poster.jpg"><source src="assets/demo/density/random-polygon-n25-episode-b.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random episode 1 with 25 robots" controls muted loop playsinline preload="none" poster="assets/demo/density/random-polygon-n25-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/density/random-polygon-n25.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random episode 2 with 25 robots" controls muted loop playsinline preload="none" poster="assets/demo/density/random-polygon-n25-episode-b-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/density/random-polygon-n25-episode-b.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
               </div>
-              <figcaption>(d) 25 robots</figcaption>
             </figure>
-            </div>
-            <figcaption><b>Figure 1.</b> Density sweep in the training distribution, 10 to 25 robots.</figcaption>
-          </figure>
+          </div>
 
-          <figure class="fig">
-            <div class="subfig-grid" aria-label="Held-out scene demonstrations">
-            <figure class="subfig">
+          <h3 class="demo-group">Held-out scenes, no retraining</h3>
+          <div class="demo-grid">
+            <figure class="demo-card">
+              <figcaption><b>Nonconvex union</b></figcaption>
               <div class="pair">
-                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random nonconvex union episode 1" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/nonconvex-union-poster.jpg?v=fair-v3-20260815"><source src="assets/demo/ood/nonconvex-union.mp4?v=fair-v3-20260815" type="video/mp4" />Your browser does not support HTML video.</video></div>
-                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random nonconvex union episode 2" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/nonconvex-union-episode-b-poster.jpg"><source src="assets/demo/ood/nonconvex-union-episode-b.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random nonconvex union episode 1" controls muted loop playsinline preload="none" poster="assets/demo/ood/nonconvex-union-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/nonconvex-union.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random nonconvex union episode 2" controls muted loop playsinline preload="none" poster="assets/demo/ood/nonconvex-union-episode-b-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/nonconvex-union-episode-b.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
               </div>
-              <figcaption>(a) Nonconvex union</figcaption>
             </figure>
-            <figure class="subfig">
+            <figure class="demo-card">
+              <figcaption><b>Cross geometry</b></figcaption>
               <div class="pair">
-                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random cross geometry episode 1" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/cross-geometry-poster.jpg?v=fair-v3-20260815"><source src="assets/demo/ood/cross-geometry.mp4?v=fair-v3-20260815" type="video/mp4" />Your browser does not support HTML video.</video></div>
-                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random cross geometry episode 2" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/cross-geometry-episode-b-poster.jpg"><source src="assets/demo/ood/cross-geometry-episode-b.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random cross geometry episode 1" controls muted loop playsinline preload="none" poster="assets/demo/ood/cross-geometry-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/cross-geometry.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random cross geometry episode 2" controls muted loop playsinline preload="none" poster="assets/demo/ood/cross-geometry-episode-b-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/cross-geometry-episode-b.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
               </div>
-              <figcaption>(b) Cross geometry</figcaption>
             </figure>
-            <figure class="subfig">
+            <figure class="demo-card">
+              <figcaption><b>Circular polygon exchange</b></figcaption>
               <div class="pair">
-                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random circular polygon exchange episode 1" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/circular-exchange-poster.jpg?v=fair-v3-20260815"><source src="assets/demo/ood/circular-exchange.mp4?v=fair-v3-20260815" type="video/mp4" />Your browser does not support HTML video.</video></div>
-                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random circular polygon exchange episode 2" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/circular-exchange-episode-b-poster.jpg"><source src="assets/demo/ood/circular-exchange-episode-b.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random circular polygon exchange episode 1" controls muted loop playsinline preload="none" poster="assets/demo/ood/circular-exchange-poster.jpg?v=aligned-20261207"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/circular-exchange.mp4?v=aligned-20261207" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random circular polygon exchange episode 2" controls muted loop playsinline preload="none" poster="assets/demo/ood/circular-exchange-episode-b-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/circular-exchange-episode-b.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
               </div>
-              <figcaption>(c) Circular polygon exchange</figcaption>
             </figure>
-            <figure class="subfig">
+            <figure class="demo-card">
+              <figcaption><b>Through traffic</b></figcaption>
               <div class="pair">
-                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random through traffic episode 1" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/through-traffic-poster.jpg?v=fair-v3-20260815"><source src="assets/demo/ood/through-traffic.mp4?v=fair-v3-20260815" type="video/mp4" />Your browser does not support HTML video.</video></div>
-                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random through traffic episode 2" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/through-traffic-episode-b-poster.jpg"><source src="assets/demo/ood/through-traffic-episode-b.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random through traffic episode 1" controls muted loop playsinline preload="none" poster="assets/demo/ood/through-traffic-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/through-traffic.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random through traffic episode 2" controls muted loop playsinline preload="none" poster="assets/demo/ood/through-traffic-episode-b-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/through-traffic-episode-b.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
               </div>
-              <figcaption>(d) Through traffic</figcaption>
             </figure>
-            <figure class="subfig">
+            <figure class="demo-card">
+              <figcaption><b>Heterogeneous dynamics</b></figcaption>
               <div class="pair">
-                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random heterogeneous dynamics episode 1" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/heterogeneous-dynamics-poster.jpg?v=fair-v3-20260815"><source src="assets/demo/ood/heterogeneous-dynamics.mp4?v=fair-v3-20260815" type="video/mp4" />Your browser does not support HTML video.</video></div>
-                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random heterogeneous dynamics episode 2" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/heterogeneous-dynamics-episode-b-poster.jpg"><source src="assets/demo/ood/heterogeneous-dynamics-episode-b.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random heterogeneous dynamics episode 1" controls muted loop playsinline preload="none" poster="assets/demo/ood/heterogeneous-dynamics-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/heterogeneous-dynamics.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random heterogeneous dynamics episode 2" controls muted loop playsinline preload="none" poster="assets/demo/ood/heterogeneous-dynamics-episode-b-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/heterogeneous-dynamics-episode-b.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
               </div>
-              <figcaption>(e) Heterogeneous dynamics</figcaption>
             </figure>
-            <figure class="subfig">
+            <figure class="demo-card">
+              <figcaption><b>Disc crowd</b></figcaption>
               <div class="pair">
-                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random disc crowd episode 1" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/disc-crowd-poster.jpg"><source src="assets/demo/ood/disc-crowd.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
-                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random disc crowd episode 2" autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/ood/disc-crowd-episode-b-poster.jpg"><source src="assets/demo/ood/disc-crowd-episode-b.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 1</span><video aria-label="Random disc crowd episode 1" controls muted loop playsinline preload="none" poster="assets/demo/ood/disc-crowd-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/disc-crowd.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
+                <div class="clip"><span class="clip-label">Random 2</span><video aria-label="Random disc crowd episode 2" controls muted loop playsinline preload="none" poster="assets/demo/ood/disc-crowd-episode-b-poster.jpg?v=aligned-20261206"><source src="https://hanruihua.github.io/Demo/srl_mpc/ood/disc-crowd-episode-b.mp4?v=aligned-20261206" type="video/mp4" />Your browser does not support HTML video.</video></div>
               </div>
-              <figcaption>(f) Disc crowd, 20 circular robots (extra demo)</figcaption>
             </figure>
-            </div>
-            <figcaption><b>Figure 2.</b> Held-out scenes, tested without retraining. Scene (f) is an extra demo, not part of the paper&rsquo;s evaluation.</figcaption>
-          </figure>
+          </div>
         </div>
       </section>
 
@@ -155,7 +156,7 @@
           <h2>Method</h2>
           <figure class="fig">
             <img src="assets/architecture.png" alt="SRL-MPC architecture from crowd geometry through geometric separation features, reinforcement learned parameter adaptation, HOCBF-MPC, and robot navigation" />
-            <figcaption><b>Figure 3.</b> Overview of SRL-MPC.</figcaption>
+            <figcaption><b>Figure 1.</b> Overview of SRL-MPC.</figcaption>
           </figure>
 
           <ul class="points">
@@ -167,7 +168,7 @@
 
           <figure class="fig fig-narrow">
             <img src="assets/results/method-detail.png" alt="SRL-MPC reinforcement learning weight adapter architecture" />
-            <figcaption><b>Figure 4.</b> Policy network: a CNN encodes the separation features; actor and critic share the fused feature.</figcaption>
+            <figcaption><b>Figure 2.</b> Policy network: a CNN encodes the separation features; actor and critic share the fused feature.</figcaption>
           </figure>
         </div>
       </section>
@@ -186,58 +187,204 @@
 
           <figure class="fig fig-chart">
             <img src="assets/results/success-vs-density.svg?v=paper-20261127b" alt="Line chart of success rate for SRL-MPC and five baselines at 10, 15, 20 and 25 robots; SRL-MPC stays at 92 percent or above while every baseline falls to 21 percent or below at 25 robots" />
-            <figcaption><b>Figure 5.</b> Success rate in the random convex polygon scenario; 100 episodes per point, same seeds for every method.</figcaption>
+            <figcaption><b>Figure 3.</b> Success rate in the random convex polygon scenario; 100 episodes per point, same seeds for every method.</figcaption>
           </figure>
 
-          <div class="table-pair">
-          <div class="table-block ">
-            <p class="table-caption" id="table-1-caption"><b>Table 1.</b> Baseline comparison, success rate (%).</p>
-            <div class="table-scroll">
-              <table aria-labelledby="table-1-caption">
-                <thead><tr><th>Method</th><th><i>N</i> = 10</th><th>15</th><th>20</th><th>25</th></tr></thead>
-                <tbody>
-                <tr class="ours"><th scope="row">SRL-MPC (ours)</th><td>100</td><td>98</td><td>93</td><td>92</td></tr>
-                <tr><th scope="row">ORCA</th><td>86</td><td>64</td><td>29</td><td>7</td></tr>
-                <tr><th scope="row">AVOCADO</th><td>95</td><td>72</td><td>37</td><td>11</td></tr>
-                <tr><th scope="row">VO-polytope</th><td>65</td><td>52</td><td>21</td><td>8</td></tr>
-                <tr><th scope="row">SARL</th><td>89</td><td>65</td><td>38</td><td>21</td></tr>
-                <tr><th scope="row">RL-RVO</th><td>79</td><td>43</td><td>12</td><td>1</td></tr>
-                </tbody>
-              </table>
+          <figure class="fig ood-fig" id="dense-rank">
+            <div class="ood-chips" role="group" aria-label="Number of robots" hidden>
+              <button type="button" data-panel="dense-10" aria-pressed="false">10 robots</button>
+              <button type="button" data-panel="dense-15" aria-pressed="false">15 robots</button>
+              <button type="button" data-panel="dense-20" aria-pressed="false">20 robots</button>
+              <button type="button" data-panel="dense-25" aria-pressed="true">25 robots</button>
             </div>
-          </div>
-          <div class="table-block ">
-            <p class="table-caption" id="table-2-caption"><b>Table 2.</b> Ablation study, success rate (%).</p>
-            <div class="table-scroll">
-              <table aria-labelledby="table-2-caption">
-                <thead><tr><th>Method</th><th><i>N</i> = 10</th><th>15</th><th>20</th><th>25</th></tr></thead>
-                <tbody>
-                <tr><th scope="row">dist_mpc <small>no HOCBF, no RL</small></th><td>77</td><td>51</td><td>15</td><td>7</td></tr>
-                <tr><th scope="row">manual_mpc <small>HOCBF, fixed parameters</small></th><td>96</td><td>93</td><td>75</td><td>68</td></tr>
-                <tr><th scope="row">rule_mpc <small>HOCBF, stuck rule</small></th><td>94</td><td>92</td><td>85</td><td>75</td></tr>
-                <tr class="ours"><th scope="row">SRL-MPC (ours) <small>HOCBF and RL</small></th><td>100</td><td>98</td><td>93</td><td>92</td></tr>
-                </tbody>
-              </table>
+            <div class="ood-panel" id="dense-10">
+              <h3>10 robots</h3>
+              <p class="rank-label">Against baselines</p>
+              <ol class="ood-rank" style="--n: 6" aria-label="Success rate against baselines with 10 robots, highest first">
+                <li class="ours"><b class="val">100<i>%</i></b><span class="name">SRL-MPC</span><span class="bar" style="--v: 100%"></span></li>
+                <li><b class="val">95<i>%</i></b><span class="name">AVOCADO</span><span class="bar" style="--v: 95%"></span></li>
+                <li><b class="val">89<i>%</i></b><span class="name">SARL</span><span class="bar" style="--v: 89%"></span></li>
+                <li><b class="val">86<i>%</i></b><span class="name">ORCA</span><span class="bar" style="--v: 86%"></span></li>
+                <li><b class="val">79<i>%</i></b><span class="name">RL-RVO</span><span class="bar" style="--v: 79%"></span></li>
+                <li><b class="val">65<i>%</i></b><span class="name">VO-polytope</span><span class="bar" style="--v: 65%"></span></li>
+              </ol>
+              <p class="rank-label">Ablation</p>
+              <ol class="ood-rank" style="--n: 4" aria-label="Ablation success rate with 10 robots, highest first">
+                <li class="ours"><b class="val">100<i>%</i></b><span class="name">SRL-MPC <small>HOCBF and RL</small></span><span class="bar" style="--v: 100%"></span></li>
+                <li><b class="val">96<i>%</i></b><span class="name">manual_mpc <small>HOCBF, fixed parameters</small></span><span class="bar" style="--v: 96%"></span></li>
+                <li><b class="val">94<i>%</i></b><span class="name">rule_mpc <small>HOCBF, stuck rule</small></span><span class="bar" style="--v: 94%"></span></li>
+                <li><b class="val">77<i>%</i></b><span class="name">dist_mpc <small>no HOCBF, no RL</small></span><span class="bar" style="--v: 77%"></span></li>
+              </ol>
             </div>
-          </div>
-          </div>
+            <div class="ood-panel" id="dense-15">
+              <h3>15 robots</h3>
+              <p class="rank-label">Against baselines</p>
+              <ol class="ood-rank" style="--n: 6" aria-label="Success rate against baselines with 15 robots, highest first">
+                <li class="ours"><b class="val">98<i>%</i></b><span class="name">SRL-MPC</span><span class="bar" style="--v: 98%"></span></li>
+                <li><b class="val">72<i>%</i></b><span class="name">AVOCADO</span><span class="bar" style="--v: 72%"></span></li>
+                <li><b class="val">65<i>%</i></b><span class="name">SARL</span><span class="bar" style="--v: 65%"></span></li>
+                <li><b class="val">64<i>%</i></b><span class="name">ORCA</span><span class="bar" style="--v: 64%"></span></li>
+                <li><b class="val">52<i>%</i></b><span class="name">VO-polytope</span><span class="bar" style="--v: 52%"></span></li>
+                <li><b class="val">43<i>%</i></b><span class="name">RL-RVO</span><span class="bar" style="--v: 43%"></span></li>
+              </ol>
+              <p class="rank-label">Ablation</p>
+              <ol class="ood-rank" style="--n: 4" aria-label="Ablation success rate with 15 robots, highest first">
+                <li class="ours"><b class="val">98<i>%</i></b><span class="name">SRL-MPC <small>HOCBF and RL</small></span><span class="bar" style="--v: 98%"></span></li>
+                <li><b class="val">93<i>%</i></b><span class="name">manual_mpc <small>HOCBF, fixed parameters</small></span><span class="bar" style="--v: 93%"></span></li>
+                <li><b class="val">92<i>%</i></b><span class="name">rule_mpc <small>HOCBF, stuck rule</small></span><span class="bar" style="--v: 92%"></span></li>
+                <li><b class="val">51<i>%</i></b><span class="name">dist_mpc <small>no HOCBF, no RL</small></span><span class="bar" style="--v: 51%"></span></li>
+              </ol>
+            </div>
+            <div class="ood-panel" id="dense-20">
+              <h3>20 robots</h3>
+              <p class="rank-label">Against baselines</p>
+              <ol class="ood-rank" style="--n: 6" aria-label="Success rate against baselines with 20 robots, highest first">
+                <li class="ours"><b class="val">93<i>%</i></b><span class="name">SRL-MPC</span><span class="bar" style="--v: 93%"></span></li>
+                <li><b class="val">38<i>%</i></b><span class="name">SARL</span><span class="bar" style="--v: 38%"></span></li>
+                <li><b class="val">37<i>%</i></b><span class="name">AVOCADO</span><span class="bar" style="--v: 37%"></span></li>
+                <li><b class="val">29<i>%</i></b><span class="name">ORCA</span><span class="bar" style="--v: 29%"></span></li>
+                <li><b class="val">21<i>%</i></b><span class="name">VO-polytope</span><span class="bar" style="--v: 21%"></span></li>
+                <li><b class="val">12<i>%</i></b><span class="name">RL-RVO</span><span class="bar" style="--v: 12%"></span></li>
+              </ol>
+              <p class="rank-label">Ablation</p>
+              <ol class="ood-rank" style="--n: 4" aria-label="Ablation success rate with 20 robots, highest first">
+                <li class="ours"><b class="val">93<i>%</i></b><span class="name">SRL-MPC <small>HOCBF and RL</small></span><span class="bar" style="--v: 93%"></span></li>
+                <li><b class="val">85<i>%</i></b><span class="name">rule_mpc <small>HOCBF, stuck rule</small></span><span class="bar" style="--v: 85%"></span></li>
+                <li><b class="val">75<i>%</i></b><span class="name">manual_mpc <small>HOCBF, fixed parameters</small></span><span class="bar" style="--v: 75%"></span></li>
+                <li><b class="val">15<i>%</i></b><span class="name">dist_mpc <small>no HOCBF, no RL</small></span><span class="bar" style="--v: 15%"></span></li>
+              </ol>
+            </div>
+            <div class="ood-panel" id="dense-25">
+              <h3>25 robots</h3>
+              <p class="rank-label">Against baselines</p>
+              <ol class="ood-rank" style="--n: 6" aria-label="Success rate against baselines with 25 robots, highest first">
+                <li class="ours"><b class="val">92<i>%</i></b><span class="name">SRL-MPC</span><span class="bar" style="--v: 92%"></span></li>
+                <li><b class="val">21<i>%</i></b><span class="name">SARL</span><span class="bar" style="--v: 21%"></span></li>
+                <li><b class="val">11<i>%</i></b><span class="name">AVOCADO</span><span class="bar" style="--v: 11%"></span></li>
+                <li><b class="val">8<i>%</i></b><span class="name">VO-polytope</span><span class="bar" style="--v: 8%"></span></li>
+                <li><b class="val">7<i>%</i></b><span class="name">ORCA</span><span class="bar" style="--v: 7%"></span></li>
+                <li><b class="val">1<i>%</i></b><span class="name">RL-RVO</span><span class="bar" style="--v: 1%"></span></li>
+              </ol>
+              <p class="rank-label">Ablation</p>
+              <ol class="ood-rank" style="--n: 4" aria-label="Ablation success rate with 25 robots, highest first">
+                <li class="ours"><b class="val">92<i>%</i></b><span class="name">SRL-MPC <small>HOCBF and RL</small></span><span class="bar" style="--v: 92%"></span></li>
+                <li><b class="val">75<i>%</i></b><span class="name">rule_mpc <small>HOCBF, stuck rule</small></span><span class="bar" style="--v: 75%"></span></li>
+                <li><b class="val">68<i>%</i></b><span class="name">manual_mpc <small>HOCBF, fixed parameters</small></span><span class="bar" style="--v: 68%"></span></li>
+                <li><b class="val">7<i>%</i></b><span class="name">dist_mpc <small>no HOCBF, no RL</small></span><span class="bar" style="--v: 7%"></span></li>
+              </ol>
+            </div>
+            <figcaption><b>Figure 4.</b> Success rate by crowd size, 100 episodes each. Top: five baselines. Bottom: ablation of HOCBF and learned adaptation.</figcaption>
+          </figure>
         </div>
       </section>
 
       <section id="ood">
         <div class="wrap">
           <h2>Out-of-distribution evaluation</h2>
-          <p class="lead">Same policy, no retraining, five unseen settings, with one or two solver iterations (<i>L</i>).</p>
+          <p class="lead">Same policy, no retraining, five unseen settings.</p>
 
-          <figure class="fig fig-chart">
-            <img src="assets/results/ood-success-heatmap.svg?v=paper-20261127b" alt="Heatmap of success rates for SRL-MPC with one and two outer iterations and five baselines across five out-of-distribution scenarios" />
-            <figcaption><b>Figure 6.</b> Success rate (%), 100 episodes per cell. Gold outline: best in each setting.</figcaption>
+          <figure class="fig ood-fig">
+            <div class="ood-chips" role="group" aria-label="Held-out setting" hidden>
+              <button type="button" data-panel="ood-nonconvex-union" aria-pressed="true">Nonconvex union</button>
+              <button type="button" data-panel="ood-cross-geometry" aria-pressed="false">Cross geometry</button>
+              <button type="button" data-panel="ood-circular-exchange" aria-pressed="false">Circular exchange</button>
+              <button type="button" data-panel="ood-through-traffic" aria-pressed="false">Through traffic</button>
+              <button type="button" data-panel="ood-heterogeneous-dynamics" aria-pressed="false">Heterogeneous dynamics</button>
+            </div>
+            <div class="ood-panel" id="ood-nonconvex-union">
+              <h3>Nonconvex union</h3>
+              <ol class="ood-rank" aria-label="Success rate in nonconvex union, highest first">
+                <li class="ours"><b class="val">99<i>%</i></b><span class="name">SRL-MPC <small><i>L</i> = 1</small></span><span class="bar" style="--v: 99%"></span></li>
+                <li class="ours"><b class="val">96<i>%</i></b><span class="name">SRL-MPC <small><i>L</i> = 2</small></span><span class="bar" style="--v: 96%"></span></li>
+                <li><b class="val">90<i>%</i></b><span class="name">AVOCADO</span><span class="bar" style="--v: 90%"></span></li>
+                <li><b class="val">83<i>%</i></b><span class="name">ORCA</span><span class="bar" style="--v: 83%"></span></li>
+                <li><b class="val">72<i>%</i></b><span class="name">SARL</span><span class="bar" style="--v: 72%"></span></li>
+                <li><b class="val">45<i>%</i></b><span class="name">RL-RVO</span><span class="bar" style="--v: 45%"></span></li>
+                <li><b class="val">7<i>%</i></b><span class="name">VO-polytope</span><span class="bar" style="--v: 7%"></span></li>
+              </ol>
+            </div>
+            <div class="ood-panel" id="ood-cross-geometry">
+              <h3>Cross geometry</h3>
+              <ol class="ood-rank" aria-label="Success rate in cross geometry, highest first">
+                <li class="ours"><b class="val">87<i>%</i></b><span class="name">SRL-MPC <small><i>L</i> = 2</small></span><span class="bar" style="--v: 87%"></span></li>
+                <li class="ours"><b class="val">76<i>%</i></b><span class="name">SRL-MPC <small><i>L</i> = 1</small></span><span class="bar" style="--v: 76%"></span></li>
+                <li><b class="val">71<i>%</i></b><span class="name">ORCA</span><span class="bar" style="--v: 71%"></span></li>
+                <li><b class="val">61<i>%</i></b><span class="name">AVOCADO</span><span class="bar" style="--v: 61%"></span></li>
+                <li><b class="val">44<i>%</i></b><span class="name">SARL</span><span class="bar" style="--v: 44%"></span></li>
+                <li><b class="val">17<i>%</i></b><span class="name">RL-RVO</span><span class="bar" style="--v: 17%"></span></li>
+                <li><b class="val">6<i>%</i></b><span class="name">VO-polytope</span><span class="bar" style="--v: 6%"></span></li>
+              </ol>
+            </div>
+            <div class="ood-panel" id="ood-circular-exchange">
+              <h3>Circular exchange</h3>
+              <ol class="ood-rank" aria-label="Success rate in circular exchange, highest first">
+                <li><b class="val">100<i>%</i></b><span class="name">SARL</span><span class="bar" style="--v: 100%"></span></li>
+                <li><b class="val">97<i>%</i></b><span class="name">AVOCADO</span><span class="bar" style="--v: 97%"></span></li>
+                <li><b class="val">91<i>%</i></b><span class="name">ORCA</span><span class="bar" style="--v: 91%"></span></li>
+                <li class="ours"><b class="val">83<i>%</i></b><span class="name">SRL-MPC <small><i>L</i> = 2</small></span><span class="bar" style="--v: 83%"></span></li>
+                <li class="ours"><b class="val">56<i>%</i></b><span class="name">SRL-MPC <small><i>L</i> = 1</small></span><span class="bar" style="--v: 56%"></span></li>
+                <li><b class="val">9<i>%</i></b><span class="name">RL-RVO</span><span class="bar" style="--v: 9%"></span></li>
+                <li><b class="val">1<i>%</i></b><span class="name">VO-polytope</span><span class="bar" style="--v: 1%"></span></li>
+              </ol>
+            </div>
+            <div class="ood-panel" id="ood-through-traffic">
+              <h3>Through traffic</h3>
+              <ol class="ood-rank" aria-label="Success rate in through traffic, highest first">
+                <li><b class="val">95<i>%</i></b><span class="name">AVOCADO</span><span class="bar" style="--v: 95%"></span></li>
+                <li><b class="val">92<i>%</i></b><span class="name">ORCA</span><span class="bar" style="--v: 92%"></span></li>
+                <li class="ours"><b class="val">85<i>%</i></b><span class="name">SRL-MPC <small><i>L</i> = 1</small></span><span class="bar" style="--v: 85%"></span></li>
+                <li class="ours"><b class="val">77<i>%</i></b><span class="name">SRL-MPC <small><i>L</i> = 2</small></span><span class="bar" style="--v: 77%"></span></li>
+                <li><b class="val">44<i>%</i></b><span class="name">VO-polytope</span><span class="bar" style="--v: 44%"></span></li>
+                <li><b class="val">44<i>%</i></b><span class="name">SARL</span><span class="bar" style="--v: 44%"></span></li>
+                <li><b class="val">37<i>%</i></b><span class="name">RL-RVO</span><span class="bar" style="--v: 37%"></span></li>
+              </ol>
+            </div>
+            <div class="ood-panel" id="ood-heterogeneous-dynamics">
+              <h3>Heterogeneous dynamics</h3>
+              <ol class="ood-rank" aria-label="Success rate in heterogeneous dynamics, highest first">
+                <li class="ours"><b class="val">97<i>%</i></b><span class="name">SRL-MPC <small><i>L</i> = 1</small></span><span class="bar" style="--v: 97%"></span></li>
+                <li class="ours"><b class="val">96<i>%</i></b><span class="name">SRL-MPC <small><i>L</i> = 2</small></span><span class="bar" style="--v: 96%"></span></li>
+                <li><b class="val">88<i>%</i></b><span class="name">ORCA</span><span class="bar" style="--v: 88%"></span></li>
+                <li><b class="val">85<i>%</i></b><span class="name">AVOCADO</span><span class="bar" style="--v: 85%"></span></li>
+                <li><b class="val">66<i>%</i></b><span class="name">RL-RVO</span><span class="bar" style="--v: 66%"></span></li>
+                <li><b class="val">49<i>%</i></b><span class="name">SARL</span><span class="bar" style="--v: 49%"></span></li>
+                <li><b class="val">27<i>%</i></b><span class="name">VO-polytope</span><span class="bar" style="--v: 27%"></span></li>
+              </ol>
+            </div>
+            <figcaption><b>Figure 5.</b> Success rate over 100 episodes in each held-out setting, highest first. <i>L</i>: solver iterations.</figcaption>
           </figure>
 
-          <p>SRL-MPC is best in three of five settings. Circular exchange and through traffic remain the hard cases.</p>
+          <details class="more">
+            <summary>All methods and settings in one table</summary>
+            <div class="table-scroll">
+              <table class="ood-table" aria-label="Success rate for every method in every held-out setting, percent">
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">Nonconvex union</th>
+                    <th scope="col">Cross geometry</th>
+                    <th scope="col">Circular exchange</th>
+                    <th scope="col">Through traffic</th>
+                    <th scope="col">Heterogeneous dynamics</th>
+                  </tr>
+                </thead>
+                <tbody>
+                <tr class="ours"><th scope="row">SRL-MPC (ours) <small><i>L</i> = 1</small></th><td class="best"><span class="val">99</span><span class="bar" style="--v: 99%"></span></td><td><span class="val">76</span><span class="bar" style="--v: 76%"></span></td><td><span class="val">56</span><span class="bar" style="--v: 56%"></span></td><td><span class="val">85</span><span class="bar" style="--v: 85%"></span></td><td class="best"><span class="val">97</span><span class="bar" style="--v: 97%"></span></td></tr>
+                <tr class="ours"><th scope="row">SRL-MPC (ours) <small><i>L</i> = 2</small></th><td><span class="val">96</span><span class="bar" style="--v: 96%"></span></td><td class="best"><span class="val">87</span><span class="bar" style="--v: 87%"></span></td><td><span class="val">83</span><span class="bar" style="--v: 83%"></span></td><td><span class="val">77</span><span class="bar" style="--v: 77%"></span></td><td><span class="val">96</span><span class="bar" style="--v: 96%"></span></td></tr>
+                <tr><th scope="row">ORCA</th><td><span class="val">83</span><span class="bar" style="--v: 83%"></span></td><td><span class="val">71</span><span class="bar" style="--v: 71%"></span></td><td><span class="val">91</span><span class="bar" style="--v: 91%"></span></td><td><span class="val">92</span><span class="bar" style="--v: 92%"></span></td><td><span class="val">88</span><span class="bar" style="--v: 88%"></span></td></tr>
+                <tr><th scope="row">AVOCADO</th><td><span class="val">90</span><span class="bar" style="--v: 90%"></span></td><td><span class="val">61</span><span class="bar" style="--v: 61%"></span></td><td><span class="val">97</span><span class="bar" style="--v: 97%"></span></td><td class="best"><span class="val">95</span><span class="bar" style="--v: 95%"></span></td><td><span class="val">85</span><span class="bar" style="--v: 85%"></span></td></tr>
+                <tr><th scope="row">VO-polytope</th><td><span class="val">7</span><span class="bar" style="--v: 7%"></span></td><td><span class="val">6</span><span class="bar" style="--v: 6%"></span></td><td><span class="val">1</span><span class="bar" style="--v: 1%"></span></td><td><span class="val">44</span><span class="bar" style="--v: 44%"></span></td><td><span class="val">27</span><span class="bar" style="--v: 27%"></span></td></tr>
+                <tr><th scope="row">SARL</th><td><span class="val">72</span><span class="bar" style="--v: 72%"></span></td><td><span class="val">44</span><span class="bar" style="--v: 44%"></span></td><td class="best"><span class="val">100</span><span class="bar" style="--v: 100%"></span></td><td><span class="val">44</span><span class="bar" style="--v: 44%"></span></td><td><span class="val">49</span><span class="bar" style="--v: 49%"></span></td></tr>
+                <tr><th scope="row">RL-RVO</th><td><span class="val">45</span><span class="bar" style="--v: 45%"></span></td><td><span class="val">17</span><span class="bar" style="--v: 17%"></span></td><td><span class="val">9</span><span class="bar" style="--v: 9%"></span></td><td><span class="val">37</span><span class="bar" style="--v: 37%"></span></td><td><span class="val">66</span><span class="bar" style="--v: 66%"></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
 
+          <details class="more">
+            <summary>Three additional training seeds: mean ± SD</summary>
           <div class="table-block narrow">
-            <p class="table-caption" id="table-3-caption"><b>Table 3.</b> Three additional training seeds: mean ± SD across policies (%), 100 episodes each.</p>
+            <p class="table-caption" id="table-3-caption">Three additional training seeds: mean ± SD across policies (%), 100 episodes each.</p>
             <div class="table-scroll">
               <table aria-labelledby="table-3-caption">
                 <thead><tr><th>Setting</th><th>Success</th><th>Collision</th><th>Timeout</th></tr></thead>
@@ -254,36 +401,14 @@
             </div>
             <p class="table-note">* <i>N</i> = 25 was used for checkpoint selection. A fourth, lower-performing training run was excluded.</p>
           </div>
+          </details>
         </div>
       </section>
 
       <section id="platform">
         <div class="wrap">
           <h2>Real-world demonstration</h2>
-          <p class="lead">Six robots in a shared indoor workspace.</p>
-          <figure class="fig fig-video">
-            <div class="video-frame">
-              <video data-native-speed autoplay controls muted loop playsinline preload="metadata" poster="assets/demo/real-world/platform-comparison-poster.jpg">
-                <source src="assets/demo/real-world/platform-comparison.mp4" type="video/mp4" />
-                Your browser does not support HTML video.
-              </video>
-            </div>
-            <figcaption><b>Figure 7.</b> ORCA, Dist-MPC, Manual-MPC and SRL-MPC side by side, 2× playback. Preliminary demo; more to come.</figcaption>
-          </figure>
-
-          <div class="table-block ">
-            <p class="table-caption" id="table-4-caption"><b>Table 4.</b> Hardware results, 20 paired trials per method.</p>
-            <div class="table-scroll">
-              <table aria-labelledby="table-4-caption">
-                <thead><tr><th>Method</th><th>Success</th><th>Collision</th><th>Navigation time (s)</th><th>Speed (m/s)</th><th>Controller time (ms)</th></tr></thead>
-                <tbody>
-                <tr><th scope="row">ORCA</th><td>60%</td><td>40%</td><td>21 ± 3.14</td><td>0.43 ± 0.09</td><td>0.078</td></tr>
-                <tr class="ours"><th scope="row">SRL-MPC (ours)</th><td>85%</td><td>15%</td><td>17 ± 2.15</td><td>0.48 ± 0.12</td><td>8.53</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="table-note">Same starts and goals for both methods. The robots share one chassis; footprint sizes differ only in the controllers.</p>
-          </div>
+          <p class="lead">More real-world demos will be provided soon.</p>
         </div>
       </section>
 
@@ -315,6 +440,33 @@
         useDoubleSpeed();
         video.addEventListener("loadedmetadata", useDoubleSpeed);
       });
+
+      document.querySelectorAll(".ood-chips").forEach((chips) => {
+        const panels = [...chips.closest("figure").querySelectorAll(".ood-panel")];
+        const show = (id) => {
+          chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.panel === id)));
+          panels.forEach((panel) => { panel.hidden = panel.id !== id; });
+        };
+        chips.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) show(b.dataset.panel);
+        });
+        const first = chips.querySelector('button[aria-pressed="true"]') || chips.querySelector("button");
+        chips.hidden = false;
+        document.documentElement.classList.add("has-ood-chips");
+        show(first.dataset.panel);
+      });
+
+      // Gallery clips play only while they are on screen.
+      const galleryClips = [...document.querySelectorAll(".demo-card video")];
+      if ("IntersectionObserver" in window) {
+        const watch = new IntersectionObserver((entries) => {
+          entries.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()));
+        }, { threshold: 0.25 });
+        galleryClips.forEach((v) => watch.observe(v));
+      } else {
+        galleryClips.forEach((v) => v.play().catch(() => {}));
+      }
     </script>
   </body>
 </html>

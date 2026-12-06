@@ -40,14 +40,14 @@ adaptability of reinforcement learning with explicit, model-based MPC control.
 
 ## Demos
 
-The GIF previews play directly in the README; click one to open the full MP4.
+The GIF previews play directly in the README; click a simulation preview to open the full MP4.
 The simulation clips are held-out randomized episodes shown at 2× speed. The
 full collection is available in the
 [demo gallery](https://hku-sail.github.io/srl_mpc/#demonstrations).
 
 | Dense crowd: 25 robots | OOD: nonconvex unions | Real-world comparison |
 |:---:|:---:|:---:|
-| [<img src="assets/demos/random-polygon-n25.gif" alt="SRL-MPC navigating a dense crowd of 25 randomly shaped robots" width="300">](https://hku-sail.github.io/srl_mpc/assets/demo/density/random-polygon-n25.mp4) | [<img src="assets/demos/nonconvex-union.gif" alt="SRL-MPC navigating an out-of-distribution nonconvex-union scenario" width="300">](https://hku-sail.github.io/srl_mpc/assets/demo/ood/nonconvex-union.mp4) | [<img src="assets/demos/platform-comparison.gif" alt="Real-world comparison of navigation methods" width="300">](https://hku-sail.github.io/srl_mpc/assets/demo/real-world/platform-comparison.mp4) |
+| [<img src="assets/demos/random-polygon-n25.gif" alt="SRL-MPC navigating a dense crowd of 25 randomly shaped robots" width="300">](https://hanruihua.github.io/Demo/srl_mpc/density/random-polygon-n25.mp4) | [<img src="assets/demos/nonconvex-union.gif" alt="SRL-MPC navigating an out-of-distribution nonconvex-union scenario" width="300">](https://hanruihua.github.io/Demo/srl_mpc/ood/nonconvex-union.mp4) | <img src="assets/demos/platform-comparison.gif" alt="Real-world comparison of navigation methods" width="300"> |
 
 ## Architecture
 

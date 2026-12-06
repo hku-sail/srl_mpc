@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Videos are hosted in the Demo repo (https://github.com/hanruihua/Demo), not here
+*.mp4
